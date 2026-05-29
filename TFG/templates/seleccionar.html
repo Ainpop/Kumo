@@ -1,0 +1,85 @@
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Elige tu perfil</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 40px;
+        }
+
+        .perfiles {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .perfil {
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .perfil:hover {
+            transform: scale(1.1);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #4caf50;
+            object-fit: cover;
+        }
+
+        .nombre {
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🌟 ¿Quién va a jugar hoy?</h1>
+
+<div class="perfiles">
+
+    {% for id, nino in ninos.items() %}
+        <div class="perfil" onclick="seleccionar('{{ id }}')">
+            <img class="avatar" src="/static/img/avatar{{ id }}.png">
+            <div class="nombre">{{ nino.nombre }}</div>
+        </div>
+    {% endfor %}
+
+</div>
+
+<script>
+function seleccionar(id) {
+    fetch("/seleccionar_nino", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ nino_id: id })
+    })
+    .then(res => res.json())
+    .then(data => {
+        window.location.href = data.redirect;
+    })
+    .catch(error => {
+        console.error("Error:", error);
+    });
+}
+</script>
+
+</body>
+</html>

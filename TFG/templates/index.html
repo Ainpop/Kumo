@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Kumo</title>
+
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- IZQUIERDA -->
+    <div class="left">
+
+        <img src="/static/img/fondo1.png" class="fondo-izq">
+
+        <img src="/static/img/flecha.png" class="back" onclick="window.location.href='/'">
+
+        <img src="/static/img/logo1.png" class="logo">
+
+        <div class="kumo-container">
+            <img id="mascota" src="/static/img/kumoOG.png" class="kumo">
+            <img src="/static/img/nube1.gif" class="nube nube-izq">
+            <img src="/static/img/nube1.gif" class="nube nube-der">
+        </div>
+
+    </div>
+
+    <!-- DERECHA -->
+    <div class="right">
+
+        <div class="chat-container">
+
+            <div id="mensajes" class="mensajes"></div>
+
+            <div class="input-container">
+                <img src="/static/img/avatar{{ nino_id }}.png" class="avatar">
+                <input id="mensaje-input" placeholder="Pregunta lo que quieras a Kumo...">
+                <button id="enviar">➤</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>
