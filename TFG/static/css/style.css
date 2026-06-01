@@ -55,38 +55,37 @@ body {
     width: 180px;
 }
 
-/* kumo + nube */
 .kumo-container {
     position: absolute;
-    bottom: 120px;
+    top: 130px;
+    left: 0;
     width: 100%;
-    text-align: center;
+    height: calc(100vh - 120px);
+    overflow: hidden;
 }
 
 .kumo {
-    width: 700px;
-    position: relative; 
-    z-index: 1; /* Manté a Kumo en la seva capa */
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
 }
 
-/* Base compartida per als dos núvols */
 .nube {
     position: absolute;
-    bottom: -20px;
-    width: 250px; /* Les he fet una mica més petites (abans 300px) perquè no tapin tant, ajusta-ho al teu gust */
-    z-index: 2; /* Fa que els núvols quedin just per davant de les potetes de Kumo */
+    bottom: 0;
+    width: 30%;
+    z-index: 5;
 }
 
-/* Núvol de l'esquerra */
 .nube-izq {
-    left: 20%; /* Augmenta o redueix aquest % per allunyar-lo o apropar-lo a Kumo */
-    transform: translateX(-50%);
+    left: 1%;          
 }
 
-/* Núvol de la dreta */
 .nube-der {
-    right: 20%; /* Posa el mateix % que a l'esquerra perquè quedi simètric */
-    transform: translateX(50%);
+    right: 1%;          
 }
 
 /* =========================
